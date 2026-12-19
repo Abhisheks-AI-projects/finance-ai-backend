@@ -1,9 +1,14 @@
 from datetime import date
+from uuid import UUID
 
 from sqlalchemy.orm import Session
 
 from app.models.transaction import Transaction
 from app.models.budget import Budget
+
+
+def _to_uuid(value: str | UUID) -> UUID:
+    return value if isinstance(value, UUID) else UUID(value)
 
 
 class FinanceRepository:
@@ -20,7 +25,7 @@ class FinanceRepository:
         description: str | None = None,
     ) -> Transaction:
         transaction = Transaction(
-            user_id=user_id,
+            user_id=_to_uuid(user_id),
             amount=amount,
             transaction_type=transaction_type,
             category=category,
@@ -34,8 +39,8 @@ class FinanceRepository:
 
     def get_transaction(self, transaction_id: str, user_id: str) -> Transaction | None:
         return self.db.query(Transaction).filter(
-            Transaction.id == transaction_id,
-            Transaction.user_id == user_id,
+            Transaction.id == _to_uuid(transaction_id),
+            Transaction.user_id == _to_uuid(user_id),
         ).first()
 
     def update_transaction(self, transaction: Transaction, **kwargs) -> Transaction:
@@ -54,7 +59,7 @@ class FinanceRepository:
         category: str | None = None,
         transaction_type: str | None = None,
     ) -> list[Transaction]:
-        query = self.db.query(Transaction).filter(Transaction.user_id == user_id)
+        query = self.db.query(Transaction).filter(Transaction.user_id == _to_uuid(user_id))
         if start_date:
             query = query.filter(Transaction.transaction_date >= start_date)
         if end_date:
@@ -72,14 +77,15 @@ class FinanceRepository:
         start_date: date,
         end_date: date,
     ) -> Budget:
+        u_id = _to_uuid(user_id)
         # deactivate any existing active budget
         self.db.query(Budget).filter(
-            Budget.user_id == user_id,
+            Budget.user_id == u_id,
             Budget.is_active == True,
         ).update({"is_active": False})
 
         budget = Budget(
-            user_id=user_id,
+            user_id=u_id,
             amount=amount,
             start_date=start_date,
             end_date=end_date,
@@ -92,7 +98,7 @@ class FinanceRepository:
 
     def get_active_budget(self, user_id: str) -> Budget | None:
         return self.db.query(Budget).filter(
-            Budget.user_id == user_id,
+            Budget.user_id == _to_uuid(user_id),
             Budget.is_active == True,
         ).first()
 

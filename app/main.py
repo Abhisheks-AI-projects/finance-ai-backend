@@ -7,6 +7,7 @@ from app.db.postgres import Base, engine
 from core_brain.db.mongo import get_mongo_db
 from app.api.routes import auth
 from app.api.routes import thread
+from app.api.routes import finance
 
 # Import all models so Base.metadata knows about them
 from app.models.user import User
@@ -28,6 +29,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(thread.router)
+app.include_router(finance.router)
 
 @app.get("/")
 def health_check():

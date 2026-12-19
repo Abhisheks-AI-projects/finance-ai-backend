@@ -1,11 +1,10 @@
 import uuid
-from datetime import date
+from datetime import date, datetime, timezone
 
-from sqlalchemy import Date, Numeric, String, Text
+from sqlalchemy import Date, DateTime, Numeric, String, Text, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.postgres import Base
-from sqlalchemy import ForeignKey
 
 class Transaction(Base):
     __tablename__ = "transactions"
@@ -42,5 +41,11 @@ class Transaction(Base):
 
     transaction_date: Mapped[date] = mapped_column(
         Date,
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
