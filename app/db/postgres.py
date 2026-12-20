@@ -3,7 +3,7 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.core.config import settings
 
-engine = create_engine(settings.postgres_url, echo=True)
+engine = create_engine(settings.postgres_url, echo=False)
 
 
 SessionLocal = sessionmaker(

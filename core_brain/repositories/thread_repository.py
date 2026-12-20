@@ -44,7 +44,7 @@ class ThreadRepository:
         )
         if not thread:
             return 0
-        return len(thread.get("messages", []))
+        return sum(1 for m in thread.get("messages", []) if m.get("message_type") == "user")
 
     def update_title(self, thread_id: str, user_id: str, title: str) -> None:
         self.thread_collection.update_one(

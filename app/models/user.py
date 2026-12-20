@@ -1,6 +1,7 @@
 import uuid
+from datetime import datetime
 
-from sqlalchemy import String
+from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.postgres import Base
@@ -28,5 +29,31 @@ class User(Base):
 
     username: Mapped[str] = mapped_column(
         String(255),
+        nullable=True
+    )
+
+    plan: Mapped[str] = mapped_column(
+        String(20),
+        default="free",
+        nullable=False
+    )
+
+    razorpay_customer_id: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
+    razorpay_subscription_id: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
+    plan_started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    plan_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
         nullable=True
     )

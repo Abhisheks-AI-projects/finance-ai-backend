@@ -96,4 +96,5 @@ async def get_auth_user(
         id=str(user.id),
         email=user.email,
         username=user.username,
+        plan=user.plan or "free",
     )

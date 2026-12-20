@@ -1787,6 +1787,21 @@ files = [
 ]
 
 [[package]]
+name = "razorpay"
+version = "2.0.2"
+description = "Razorpay Python Client"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "razorpay-2.0.2-py3-none-any.whl", hash = "sha256:a0353931a0d790bd041aa6e0d464479adb76fe10f7f3c36a8d031fb173179867"},
+    {file = "razorpay-2.0.2.tar.gz", hash = "sha256:3772e708fd3e5e56b7535461f86e13a14419488bce99d0b9cab66a50a0bd2b37"},
+]
+
+[package.dependencies]
+requests = "*"
+
+[[package]]
 name = "requests"
 version = "2.34.2"
 description = "Python HTTP for Humans."
@@ -2635,4 +2650,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = "==3.12.*"
-content-hash = "ab95be639c3638ecf94dd86a5b0ef85069e44502edacae77dc6a6db5590ae325"
+content-hash = "eb94263c242a84fb20fb84c2325a02a0ab344e1bacd89635b8c77f8343d2dd9f"

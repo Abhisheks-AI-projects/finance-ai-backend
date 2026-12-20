@@ -9,6 +9,7 @@ from app.db.postgres import Base
 from app.models.user import User
 from app.models.transaction import Transaction
 from app.models.budget import Budget
+from app.models.payment import Payment
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

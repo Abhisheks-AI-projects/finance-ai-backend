@@ -8,14 +8,19 @@ from core_brain.db.mongo import get_mongo_db
 from app.api.routes import auth
 from app.api.routes import thread
 from app.api.routes import finance
+from app.api.routes import subscription
 
 # Import all models so Base.metadata knows about them
 from app.models.user import User
 from app.models.transaction import Transaction
 from app.models.budget import Budget
+from app.models.payment import Payment
 
-# DEV ONLY: Auto-create tables on startup. In production, use `alembic upgrade head` instead.
-Base.metadata.create_all(bind=engine)
+from alembic.config import Config
+from alembic import command
+
+alembic_cfg = Config("alembic.ini")
+command.upgrade(alembic_cfg, "head")
 
 app = FastAPI(title=settings.app_name)
 
@@ -30,6 +35,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(thread.router)
 app.include_router(finance.router)
+app.include_router(subscription.router)
 
 @app.get("/")
 def health_check():

@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     # LLM key
     groq_api_key: str
 
+    # Razorpay
+    razorpay_key_id: str = ""
+    razorpay_key_secret: str = ""
+
     class Config:
         env_file = ".env"
 

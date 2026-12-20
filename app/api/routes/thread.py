@@ -12,6 +12,7 @@ from app.schemas.thread import (
     ThreadListResponse,
     TriggerAIRequest,
 )
+from app.services.plan_service import PlanService
 from core_brain.services.thread_service import ThreadService
 
 router = APIRouter(prefix="/thread", tags=["thread"])
@@ -19,6 +20,7 @@ router = APIRouter(prefix="/thread", tags=["thread"])
 
 @router.post("/create-thread", response_model=ThreadCreatedResponse)
 async def create_thread(user: AuthUser = Depends(get_auth_user), mongo_db=Depends(get_mongo_db)):
+    PlanService(mongo_db).check_chat_limit(user.id, user.plan)
     thread_service = ThreadService(mongo_db)
     thread = thread_service.create_thread(user.id)
 
@@ -36,6 +38,8 @@ async def send_message(
     mongo_db=Depends(get_mongo_db),
 ):
     thread_service = ThreadService(mongo_db)
+    message_count = thread_service.thread_repository.get_message_count(message_request.thread_id, user.id)
+    PlanService(mongo_db).check_message_limit(message_request.thread_id, user.id, user.plan, message_count)
 
     return StreamingResponse(
         thread_service.send_message_stream(
