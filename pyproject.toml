@@ -5,7 +5,7 @@ description = ""
 authors = [
     {name = "Abhishek chahar",email = "abhishekchahar200@gmail.com"}
 ]
-requires-python = "==3.12.*"
+requires-python = ">=3.12"
 dependencies = [
     "fastapi (>=0.143.0,<0.144.0)",
     "uvicorn (>=0.54.0,<0.55.0)",
